@@ -1,0 +1,333 @@
+/* ==========================================================================
+   catalog.js — Complete metadata for all 37 BSc 1st Year Physics Labs
+   ========================================================================== */
+
+export const CATEGORIES = [
+  { id: 'all', name: 'All Topics', color: '#0f172a' },
+  { id: 'mechanics', name: 'Mechanics', color: '#2563eb' },
+  { id: 'oscillations', name: 'Oscillations', color: '#7c3aed' },
+  { id: 'waves', name: 'Waves', color: '#0891b2' },
+  { id: 'fluids', name: 'Elasticity & Fluids', color: '#0d9488' },
+  { id: 'thermo', name: 'Thermodynamics', color: '#ea580c' },
+  { id: 'vectors', name: 'Vector Analysis', color: '#4f46e5' },
+  { id: 'em', name: 'Electromagnetism', color: '#dc2626' },
+  { id: 'quantum', name: 'Quantum & Stat. Phys.', color: '#9333ea' },
+];
+
+export const SIMULATIONS = [
+  // ---- 1. CLASSICAL MECHANICS (10) ----
+  {
+    id: 'momentum', num: 1, category: 'mechanics', module: 'mechanics',
+    title: 'Linear & Angular Momentum',
+    shortEq: 'L = r × p = m(r × v)',
+    desc: 'Inspect linear momentum p = mv and angular momentum L = r × p simultaneously as you adjust radius, speed, and angle.',
+    tags: ['linear momentum', 'angular momentum', 'cross product', 'torque'],
+    theme: 'navy',
+  },
+  {
+    id: 'kepler', num: 2, category: 'mechanics', module: 'mechanics',
+    title: "Kepler's Laws of Planetary Motion",
+    shortEq: 'T² ∝ a³  |  dA/dt = L/2m',
+    desc: 'Explore elliptical orbits, focus geometry, swept equal-area sectors in equal time, and the harmonic T²–a³ law.',
+    tags: ['kepler', 'orbit', 'ellipse', 'gravity', 'planet', 'areas'],
+    theme: 'space',
+  },
+  {
+    id: 'energy', num: 3, category: 'mechanics', module: 'mechanics',
+    title: 'Kinetic & Potential Energy',
+    shortEq: 'E = ½mv² + mgh + E_th',
+    desc: 'Watch energy transform continuously between KE, gravitational PE, and thermal friction along a curved roller track.',
+    tags: ['ke', 'pe', 'kinetic', 'potential', 'conservation', 'energy'],
+    theme: 'slate',
+  },
+  {
+    id: 'collision', num: 4, category: 'mechanics', module: 'mechanics',
+    title: 'Collision of Two Particles',
+    shortEq: 'm₁u₁ + m₂u₂ = m₁v₁ + m₂v₂',
+    desc: 'Simulate elastic, partially inelastic, and perfectly inelastic 2-particle collisions with momentum conservation vectors.',
+    tags: ['collision', 'elastic', 'inelastic', 'restitution', 'momentum'],
+    theme: 'navy',
+  },
+  {
+    id: 'rocket', num: 5, category: 'mechanics', module: 'mechanics',
+    title: 'Rocket Propulsion',
+    shortEq: 'v = v_e ln(m₀/m) − gt',
+    desc: 'Variable-mass rocket launch demonstrating exhaust velocity, thrust, fuel depletion, and the Tsiolkovsky equation.',
+    tags: ['rocket', 'tsiolkovsky', 'thrust', 'variable mass', 'exhaust'],
+    theme: 'space',
+  },
+  {
+    id: 'cons-angular', num: 6, category: 'mechanics', module: 'mechanics',
+    title: 'Conservation of Angular Momentum',
+    shortEq: 'I₁ω₁ = I₂ω₂ = const',
+    desc: 'Pull rotating masses inward or outward on a frictionless turntable and watch ω spike while L stays conserved.',
+    tags: ['angular momentum', 'conservation', 'inertia', 'skater', 'turntable'],
+    theme: 'navy',
+  },
+  {
+    id: 'grav-field', num: 7, category: 'mechanics', module: 'mechanics',
+    title: 'Gravitational Potential & Field',
+    shortEq: 'V = −GM/r  |  g = −∇V',
+    desc: 'Drag twin planets across a vivid equipotential contour heatmap and inspect field vectors and radial V(r) curves.',
+    tags: ['gravitational potential', 'field', 'equipotential', 'gravity'],
+    theme: 'space',
+  },
+  {
+    id: 'escape-vel', num: 8, category: 'mechanics', module: 'mechanics',
+    title: 'Escape Velocity',
+    shortEq: 'v_esc = √(2GM/R)',
+    desc: 'Fire projectiles tangentially from a planet to compare sub-orbital, circular, elliptical, parabolic, and hyperbolic paths.',
+    tags: ['escape velocity', 'orbit', 'satellite', 'parabola', 'hyperbola'],
+    theme: 'space',
+  },
+  {
+    id: 'moment-inertia', num: 9, category: 'mechanics', module: 'mechanics',
+    title: 'Moment of Inertia',
+    shortEq: 'I = βMR²  |  a = g sinθ/(1+β)',
+    desc: 'Race a solid sphere, hollow sphere, solid cylinder, and hoop down the same incline to see mass distribution in action.',
+    tags: ['moment of inertia', 'rolling', 'sphere', 'cylinder', 'hoop', 'torque'],
+    theme: 'slate',
+  },
+  {
+    id: 'inclined-plane', num: 10, category: 'mechanics', module: 'mechanics',
+    title: 'Motion on an Inclined Plane',
+    shortEq: 'a = g(sinθ − μ_k cosθ)',
+    desc: 'Adjust ramp angle and static/kinetic friction with a complete live free-body diagram of resolved force components.',
+    tags: ['inclined plane', 'friction', 'ramp', 'fbd', 'newton'],
+    theme: 'slate',
+  },
+
+  // ---- 2. OSCILLATIONS (4) ----
+  {
+    id: 'shm', num: 11, category: 'oscillations', module: 'oscillations',
+    title: 'Simple Harmonic Motion (SHM)',
+    shortEq: 'x(t) = A cos(ωt + φ)',
+    desc: 'Rotating phasor circle linked directly to live x(t), v(t), and a(t) sinusoidal curves with phase angle inspection.',
+    tags: ['shm', 'harmonic oscillator', 'phasor', 'phase', 'sine'],
+    theme: 'navy',
+  },
+  {
+    id: 'simple-pendulum', num: 12, category: 'oscillations', module: 'oscillations',
+    title: 'Simple Pendulum',
+    shortEq: 'θ̈ = −(g/L) sinθ',
+    desc: 'Drag the bob to any release angle, compare exact nonlinear period against small-angle T = 2π√(L/g), and view phase space.',
+    tags: ['simple pendulum', 'period', 'gravity', 'phase portrait', 'nonlinear'],
+    theme: 'slate',
+  },
+  {
+    id: 'compound-pendulum', num: 13, category: 'oscillations', module: 'oscillations',
+    title: 'Compound (Physical) Pendulum',
+    shortEq: 'T = 2π√((K² + l²)/gl)',
+    desc: 'Slide the pivot along a rigid steel bar and watch the T vs l curve pinpoint the minimum-period radius of gyration K.',
+    tags: ['compound pendulum', 'physical pendulum', 'gyration', 'equivalent length'],
+    theme: 'slate',
+  },
+  {
+    id: 'mass-spring', num: 14, category: 'oscillations', module: 'oscillations',
+    title: 'Mass-Spring System',
+    shortEq: 'mẍ + bẋ + kx = F₀ cos(ωt)',
+    desc: 'Explore free, underdamped, critically damped, overdamped, and driven resonance oscillations with live energy bars.',
+    tags: ['mass spring', 'damping', 'resonance', 'hooke', 'driven oscillator'],
+    theme: 'navy',
+  },
+
+  // ---- 3. WAVES (4) ----
+  {
+    id: 'wave-motion', num: 15, category: 'waves', module: 'waves',
+    title: 'Wave Motion',
+    shortEq: 'v = f λ',
+    desc: 'Switch between vivid transverse and longitudinal wave modes, inspecting compressions, rarefactions, crest speed, and frequency.',
+    tags: ['wave motion', 'transverse', 'longitudinal', 'wavelength', 'frequency'],
+    theme: 'navy',
+  },
+  {
+    id: 'progressive-wave', num: 16, category: 'waves', module: 'waves',
+    title: 'Plane Progressive Wave',
+    shortEq: 'y(x,t) = A sin(kx − ωt + φ)',
+    desc: 'Dual snapshot y(x) and history y(t) oscilloscope showing traveling wavefronts, wavenumber k, angular frequency ω, and direction.',
+    tags: ['plane progressive wave', 'snapshot', 'history', 'wavenumber', 'phase'],
+    theme: 'optics',
+  },
+  {
+    id: 'particle-wave-vel', num: 17, category: 'waves', module: 'waves',
+    title: 'Particle vs Wave Velocity',
+    shortEq: 'v_p = −v_w (∂y/∂x)',
+    desc: 'Track a highlighted medium particle oscillating vertically while the crest travels horizontally, visualizing their exact slope relation.',
+    tags: ['particle velocity', 'wave velocity', 'phase velocity', 'slope'],
+    theme: 'navy',
+  },
+  {
+    id: 'spherical-wave', num: 18, category: 'waves', module: 'waves',
+    title: 'Spherical Wave',
+    shortEq: 'y(r,t) = (A/r) sin(kr − ωt)',
+    desc: 'Glowing 3D-shaded concentric wavefronts expanding from a point source with a movable detector proving I ∝ 1/r².',
+    tags: ['spherical wave', 'inverse square', 'intensity', 'wavefront', 'point source'],
+    theme: 'space',
+  },
+
+  // ---- 4. ELASTICITY & FLUID MECHANICS (3) ----
+  {
+    id: 'elasticity-twist', num: 19, category: 'fluids', module: 'fluids',
+    title: 'Elasticity: Angle of Twist & Shear',
+    shortEq: 'T/J = Gθ/L = τ/r  |  rθ = Lφ',
+    desc: 'Twist a 3D-shaded metallic cylinder with live torque control to see angle of twist θ, shear angle φ, and stress gradient.',
+    tags: ['elasticity', 'torsion', 'angle of twist', 'angle of shear', 'rigidity modulus'],
+    theme: 'slate',
+  },
+  {
+    id: 'bernoulli', num: 20, category: 'fluids', module: 'fluids',
+    title: "Bernoulli's Principle",
+    shortEq: 'P + ½ρv² + ρgy = const',
+    desc: 'Flowing Venturi tube with speed color-mapping, continuity A₁v₁ = A₂v₂ streamlines, and live pressure manometer columns.',
+    tags: ['bernoulli', 'venturi', 'fluid', 'pressure', 'continuity', 'streamline'],
+    theme: 'blueprint',
+  },
+  {
+    id: 'poiseuille', num: 21, category: 'fluids', module: 'fluids',
+    title: "Poiseuille's Equation",
+    shortEq: 'Q = πΔP R⁴ / (8ηL)',
+    desc: 'Watch laminar viscous layers form a parabolic velocity profile and feel the dramatic fourth-power R⁴ flow scaling.',
+    tags: ['poiseuille', 'viscosity', 'laminar flow', 'parabolic', 'pipe'],
+    theme: 'blueprint',
+  },
+
+  // ---- 5. THERMODYNAMICS & KINETIC THEORY (3) ----
+  {
+    id: 'thermo-laws', num: 22, category: 'thermo', module: 'thermo',
+    title: 'Laws of Thermodynamics',
+    shortEq: 'ΔU = Q − W  |  η = 1 − T_c/T_h',
+    desc: 'Interactive gas piston engine coupled to a live P–V diagram covering Carnot, Isothermal, Adiabatic, Isobaric & Isochoric processes.',
+    tags: ['thermodynamics', 'carnot', 'pv diagram', 'isothermal', 'adiabatic', 'heat engine'],
+    theme: 'optics',
+  },
+  {
+    id: 'blackbody', num: 23, category: 'thermo', module: 'thermo',
+    title: 'Blackbody Radiation',
+    shortEq: 'λ_max T = b  |  I = σT⁴',
+    desc: 'Heat a glowing furnace cavity from 1000 K to 12000 K and compare Planck’s exact spectrum with Rayleigh-Jeans’ UV catastrophe.',
+    tags: ['blackbody', 'planck', 'wien', 'stefan boltzmann', 'uv catastrophe', 'radiation'],
+    theme: 'optics',
+  },
+  {
+    id: 'ideal-real-gas', num: 24, category: 'thermo', module: 'thermo',
+    title: 'Ideal & Real Gases',
+    shortEq: '(P + a/V²)(V − b) = RT',
+    desc: 'Live molecular collision chamber paired with P–V isotherms comparing Ideal Gas against Van der Waals real gas behavior.',
+    tags: ['ideal gas', 'real gas', 'van der waals', 'isotherm', 'kinetic theory', 'pv'],
+    theme: 'navy',
+  },
+
+  // ---- 6. VECTOR ANALYSIS (2) ----
+  {
+    id: 'stokes', num: 25, category: 'vectors', module: 'vectors',
+    title: "Stokes' Theorem",
+    shortEq: '∬ (∇ × F) · dS = ∮ F · dr',
+    desc: 'Drag to orbit a 3D surface patch with interior curl vortices and verify surface curl flux equals boundary line circulation.',
+    tags: ['stokes theorem', 'curl', 'circulation', 'vector calculus', 'surface integral'],
+    theme: 'blueprint',
+  },
+  {
+    id: 'divergence', num: 26, category: 'vectors', module: 'vectors',
+    title: 'Divergence of a Vector Field',
+    shortEq: '∇ · F = ∂F_x/∂x + ∂F_y/∂y',
+    desc: 'Move a Gaussian flux box across source, sink, solenoidal, and saddle fields to measure net outward flux and local ∇·F.',
+    tags: ['divergence', 'gauss theorem', 'flux', 'source', 'sink', 'vector analysis'],
+    theme: 'blueprint',
+  },
+
+  // ---- 7. ELECTRICITY & MAGNETISM (9) ----
+  {
+    id: 'electrostatics', num: 27, category: 'em', module: 'em',
+    title: 'Electrostatic Potential & Field',
+    shortEq: 'E = kq/r² r̂  |  V = kq/r',
+    desc: 'Drag positive and negative charges freely across a glowing equipotential map with real-time electric field vectors and dipole presets.',
+    tags: ['electrostatic', 'potential', 'electric field', 'coulomb', 'dipole', 'equipotential'],
+    theme: 'space',
+  },
+  {
+    id: 'dielectrics', num: 28, category: 'em', module: 'em',
+    title: 'Fields in Dielectrics & Magnetic Media',
+    shortEq: 'D = ε₀E + P  |  B = μ₀(H + M)',
+    desc: 'Switch between an electric dielectric slab inside a capacitor and a magnetic core inside a solenoid to observe aligned dipoles and bound fields.',
+    tags: ['dielectric', 'polarization', 'magnetization', 'susceptibility', 'bound charge'],
+    theme: 'navy',
+  },
+  {
+    id: 'magnetic-properties', num: 29, category: 'em', module: 'em',
+    title: 'Magnetic Properties & Hysteresis',
+    shortEq: 'M = χ_m H  |  B = μ₀(H + M)',
+    desc: 'Compare Diamagnetic, Paramagnetic, and Ferromagnetic domain alignment while sweeping applied H to trace a live B–H hysteresis loop.',
+    tags: ['diamagnetic', 'paramagnetic', 'ferromagnetic', 'hysteresis', 'domains', 'bh loop'],
+    theme: 'optics',
+  },
+  {
+    id: 'parallel-wires', num: 30, category: 'em', module: 'em',
+    title: 'Force Between Two Parallel Wires',
+    shortEq: 'F/L = μ₀ I₁ I₂ / (2πd)',
+    desc: 'Adjust currents I₁, I₂ and wire separation d to see circular B-field rings, attraction vs repulsion vectors, and force per meter.',
+    tags: ['parallel wires', 'ampere force', 'current', 'magnetic force', 'attract', 'repel'],
+    theme: 'navy',
+  },
+  {
+    id: 'ampere-law', num: 31, category: 'em', module: 'em',
+    title: "Ampère's Circuital Law",
+    shortEq: '∮ B · dl = μ₀ I_enc',
+    desc: 'Drag and resize a circular Amperian loop around multiple current-carrying wires to watch ∮B·dl track enclosed current exactly.',
+    tags: ['ampere law', 'amperian loop', 'magnetic field', 'enclosed current', 'circulation'],
+    theme: 'blueprint',
+  },
+  {
+    id: 'faraday-law', num: 32, category: 'em', module: 'em',
+    title: "Faraday's Law of Induction",
+    shortEq: 'ε = −N dΦ_B / dt',
+    desc: 'Drag a bar magnet through a glowing copper solenoid coil and watch flux lines, induced current, galvanometer needle, and EMF graph react.',
+    tags: ['faraday law', 'lenz law', 'induction', 'emf', 'flux', 'magnet', 'coil'],
+    theme: 'optics',
+  },
+  {
+    id: 'transformer', num: 33, category: 'em', module: 'em',
+    title: 'Transformer',
+    shortEq: 'V_s / V_p = N_s / N_p = I_p / I_s',
+    desc: 'Step-up and step-down iron-core transformer with animated alternating flux, coil turns control, and dual AC primary/secondary oscilloscope.',
+    tags: ['transformer', 'step up', 'step down', 'mutual induction', 'turns ratio', 'ac'],
+    theme: 'slate',
+  },
+  {
+    id: 'ac-circuits', num: 34, category: 'em', module: 'em',
+    title: 'AC Circuits (Series LCR)',
+    shortEq: 'Z = √(R² + (X_L − X_C)²)',
+    desc: 'Tune R, L, C, and driving frequency f with a live rotating phasor diagram, impedance triangle, resonance curve, and V/I waves.',
+    tags: ['ac', 'lcr', 'phasor', 'impedance', 'resonance', 'reactance'],
+    theme: 'navy',
+  },
+  {
+    id: 'maxwell-em', num: 35, category: 'em', module: 'em',
+    title: "Maxwell's Electromagnetic Waves",
+    shortEq: 'c = 1/√(μ₀ε₀)  |  S = E×B/μ₀',
+    desc: 'Interactive 3D-projected orthogonal E-field and B-field plane waves propagating along k with wavelength, frequency, and Poynting vector.',
+    tags: ['maxwell', 'electromagnetic wave', 'em wave', 'poynting', 'speed of light'],
+    theme: 'space',
+  },
+
+  // ---- 8. QUANTUM & STATISTICAL PHYSICS (2 multi-mode labs) ----
+  {
+    id: 'quantum-lab', num: 36, category: 'quantum', module: 'quantum',
+    title: 'Quantum Physics Lab',
+    shortEq: 'E = hf  |  ψ_n = √(2/L) sin(nπx/L)',
+    desc: 'Three interactive quantum experiments: Photoelectric Effect, 1D Particle in a Box wavefunction ψₙ & |ψₙ|², and Double-Slit interference.',
+    tags: ['quantum', 'photoelectric', 'particle in a box', 'double slit', 'wavefunction', 'schrodinger'],
+    theme: 'space',
+  },
+  {
+    id: 'statistical-physics', num: 37, category: 'quantum', module: 'quantum',
+    title: 'Statistical Physics Lab',
+    shortEq: 'f_FD = 1/(e^{(E−μ)/kT}+1)',
+    desc: 'Switch between live colliding Maxwell-Boltzmann gas atoms with speed histogram and MB / Fermi-Dirac / Bose-Einstein distribution curves.',
+    tags: ['statistical physics', 'maxwell boltzmann', 'fermi dirac', 'bose einstein', 'entropy'],
+    theme: 'optics',
+  },
+];
+
+export const SIM_BY_ID = Object.fromEntries(SIMULATIONS.map((s) => [s.id, s]));
+export const CAT_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+

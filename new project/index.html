@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nepphy — Interactive BSc Physics Simulations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Academic Navigation -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#catalog" class="brand" id="brandHome" aria-label="nepphy Home">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0F172A"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.5" transform="rotate(-32 16 16)" stroke="#38BDF8" stroke-width="1.8"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.5" transform="rotate(32 16 16)" stroke="#A78BFA" stroke-width="1.8"/>
+          <circle cx="16" cy="16" r="2.6" fill="#F8FAFC"/>
+          <circle cx="23.5" cy="11.2" r="1.7" fill="#34D399"/>
+        </svg>
+        <span class="brand-text">nepphy</span>
+        <span class="brand-badge">BSc Physics Lab</span>
+      </a>
+
+      <div class="topbar-search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="search"
+          id="globalSearch"
+          class="topbar-search"
+          placeholder="Search 37 simulations (e.g. Kepler, Faraday, Stokes)…"
+          aria-label="Search physics simulations"
+          autocomplete="off"
+        />
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Primary">
+        <button type="button" class="nav-pill" id="btnAllSims">All Simulations</button>
+        <span class="nav-count" id="navSimCount">37 Labs</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- CATALOG / HOME VIEW -->
+    <section id="catalogView" class="view">
+      <!-- Clean Academic Hero -->
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            Interactive University Physics Virtual Laboratory
+          </div>
+          <h1 class="hero-title">
+            See every law of physics <span class="hero-accent">come alive</span> in real time.
+          </h1>
+          <p class="hero-subtitle">
+            37 realistic, PhET-inspired interactive simulations tailored for BSc 1st Year Physics —
+            from Classical Mechanics &amp; Oscillations to Electromagnetism, Vector Calculus, Quantum &amp; Statistical Physics.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="btnExplore">Explore Simulations</button>
+            <button type="button" class="btn btn-ghost" id="btnRandomSim">Launch a Random Lab</button>
+          </div>
+          <div class="hero-stats" role="list">
+            <div class="stat-item" role="listitem">
+              <strong>37</strong><span>Interactive Labs</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item" role="listitem">
+              <strong>8</strong><span>Core Branches</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item" role="listitem">
+              <strong>60 FPS</strong><span>Live Physics Solvers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-stage-card">
+            <div class="hero-stage-header">
+              <span class="stage-dot red"></span>
+              <span class="stage-dot amber"></span>
+              <span class="stage-dot green"></span>
+              <span class="hero-stage-label">Live Preview · Maxwell EM &amp; Orbital Mechanics</span>
+            </div>
+            <canvas id="heroCanvas" width="520" height="330"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="catalog-section" id="catalogSection">
+        <div class="filter-bar">
+          <div class="filter-chips" id="categoryChips" role="tablist" aria-label="Physics categories"></div>
+          <div class="filter-meta" id="filterMeta">Showing 37 of 37 simulations</div>
+        </div>
+
+        <!-- Simulation Cards Grid -->
+        <div class="sim-grid" id="simGrid" role="list"></div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <p>No simulations matched your search.</p>
+          <button type="button" class="btn btn-secondary" id="btnClearSearch">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULATION WORKSPACE VIEW (PhET-style layout) -->
+    <section id="simView" class="view hidden" aria-live="polite">
+      <div class="sim-header">
+        <div class="sim-breadcrumb">
+          <button type="button" class="back-btn" id="btnBackCatalog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M19 12H5m7 7-7-7 7-7"/>
+            </svg>
+            All Simulations
+          </button>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cat" id="simCatLabel">Mechanics</span>
+          <span class="crumb-sep">/</span>
+          <h1 class="crumb-title" id="simTitleLabel">Kepler's Laws</h1>
+        </div>
+        <div class="sim-header-actions">
+          <button type="button" class="icon-btn" id="btnPrevSim" title="Previous simulation">← Prev</button>
+          <button type="button" class="icon-btn" id="btnNextSim" title="Next simulation">Next →</button>
+          <button type="button" class="icon-btn" id="btnSnapshot" title="Save canvas image (PNG)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+            </svg>
+            Snapshot
+          </button>
+          <button type="button" class="icon-btn" id="btnFullscreen" title="Toggle fullscreen stage">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            Fullscreen
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Tabs (shown for multi-mode simulations) -->
+      <div class="sim-modes hidden" id="simModes" role="tablist" aria-label="Simulation modes"></div>
+
+      <!-- Main PhET Play Area + Control Panel -->
+      <div class="workspace-grid" id="workspaceGrid">
+        <!-- Left: Canvas Stage + Transport Bar -->
+        <div class="stage-column">
+          <div class="canvas-frame" id="canvasFrame">
+            <canvas id="simCanvas" width="900" height="560"></canvas>
+            <div class="interaction-hint" id="interactionHint"></div>
+          </div>
+
+          <!-- Standardized PhET Transport Bar -->
+          <div class="transport-bar" role="toolbar" aria-label="Simulation playback controls">
+            <div class="transport-left">
+              <button type="button" class="transport-btn play-btn" id="btnPlayPause" aria-label="Pause simulation">
+                <svg id="iconPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
+                </svg>
+                <svg id="iconPlay" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 4l15 8-15 8z"/>
+                </svg>
+                <span id="playPauseLabel">Pause</span>
+              </button>
+              <button type="button" class="transport-btn" id="btnStep" title="Advance one physics step (.)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M5 4l11 8-11 8z"/><rect x="17" y="4" width="3" height="16" rx="1"/>
+                </svg>
+                Step
+              </button>
+              <div class="speed-control" role="group" aria-label="Simulation speed">
+                <span class="speed-label">Speed</span>
+                <button type="button" class="speed-btn" data-speed="0.25">0.25×</button>
+                <button type="button" class="speed-btn" data-speed="0.5">0.5×</button>
+                <button type="button" class="speed-btn active" data-speed="1">1×</button>
+                <button type="button" class="speed-btn" data-speed="2">2×</button>
+              </div>
+            </div>
+
+            <div class="transport-right">
+              <span class="sim-time-badge" id="simTimeReadout">t = 0.00 s</span>
+              <button type="button" class="transport-btn reset-btn" id="btnReset" title="Reset simulation (R)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+                </svg>
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Theory, Formula & Guided Exploration -->
+          <div class="theory-card" id="theoryCard">
+            <div class="theory-grid">
+              <div class="theory-block">
+                <h3>Core Equations</h3>
+                <div class="equation-list" id="simEquations"></div>
+              </div>
+              <div class="theory-block">
+                <h3>Concept Summary</h3>
+                <p id="simConceptText"></p>
+                <div class="try-this">
+                  <span class="try-badge">Try this</span>
+                  <span id="simTryThis"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: PhET Control Panel -->
+        <aside class="control-panel" aria-label="Simulation controls">
+          <div class="panel-section">
+            <h2 class="panel-heading">Live Measurements</h2>
+            <div class="readout-grid" id="readoutGrid"></div>
+          </div>
+
+          <div class="panel-section hidden" id="presetsSection">
+            <h2 class="panel-heading">Presets</h2>
+            <div class="preset-chips" id="presetChips"></div>
+          </div>
+
+          <div class="panel-section" id="paramsSection">
+            <h2 class="panel-heading">Parameters</h2>
+            <div class="controls-list" id="controlsList"></div>
+          </div>
+
+          <div class="panel-section hidden" id="togglesSection">
+            <h2 class="panel-heading">Visual Layers</h2>
+            <div class="toggles-list" id="togglesList"></div>
+          </div>
+
+          <div class="panel-footer-hint">
+            <kbd>Space</kbd> Play/Pause · <kbd>.</kbd> Step · <kbd>R</kbd> Reset · <kbd>Esc</kbd> Catalog
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>nepphy</strong> · Interactive BSc 1st Year Physics Virtual Lab
+      </div>
+      <div class="footer-right">
+        Inspired by PhET Interactive Simulations design principles · Built with real-time HTML5 physics engines
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
+
